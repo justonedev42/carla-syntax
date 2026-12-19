@@ -8,10 +8,10 @@ repository = "https://github.com/Carla-Corp/carla-syntax"
 
 [grammars.carla]
 repository = "file:///home/justonedev/sandbox/lsfdev/carla-syntax"
-rev = "d144149bb1dcc5d4d02aa19adab43fbb2b62af35"
+rev = "b93a63e0baf4ca35d89c82fa6456c079c452404f"
 path = "grammars/tree-sitter-carla"
 
 [grammars.sake]
 repository = "file:///home/justonedev/sandbox/lsfdev/carla-syntax"
-rev = "d144149bb1dcc5d4d02aa19adab43fbb2b62af35"
+rev = "b93a63e0baf4ca35d89c82fa6456c079c452404f"
 path = "grammars/tree-sitter-sake"
