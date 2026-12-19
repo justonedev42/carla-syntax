@@ -1,5 +1,5 @@
-id = "carla-ecosystem"
-name = "Carla Ecosystem"
+id = "carla"
+name = "Carla"
 version = "0.1.0"
 schema_version = 1
 authors = ["Carla Contributors"]
@@ -7,9 +7,11 @@ description = "Syntax highlighting, code folding, outlines, and auto-indentation
 repository = "https://github.com/Carla-Corp/carla-syntax"
 
 [grammars.carla]
-repository = "file:///home/justonedev/sandbox/lsfdev/carla-syntax/grammars/tree-sitter-carla"
-rev = "main"
+repository = "file:///home/justonedev/sandbox/lsfdev/carla-syntax"
+rev = "d144149bb1dcc5d4d02aa19adab43fbb2b62af35"
+path = "grammars/tree-sitter-carla"
 
 [grammars.sake]
-repository = "file:///home/justonedev/sandbox/lsfdev/carla-syntax/grammars/tree-sitter-sake"
-rev = "main"
+repository = "file:///home/justonedev/sandbox/lsfdev/carla-syntax"
+rev = "d144149bb1dcc5d4d02aa19adab43fbb2b62af35"
+path = "grammars/tree-sitter-sake"
