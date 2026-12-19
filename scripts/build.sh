@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-GRAMMARS=("carla" "sake")
+GRAMMARS=("carla" "sake" "eva")
 
 for lang in "${GRAMMARS[@]}"; do
   grammar_dir="$ROOT_DIR/grammars/tree-sitter-$lang"

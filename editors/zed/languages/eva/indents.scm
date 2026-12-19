@@ -1,0 +1,9 @@
+[
+  (map)
+  (list)
+] @indent
+
+[
+  "}"
+  "]"
+] @outdent

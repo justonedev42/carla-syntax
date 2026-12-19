@@ -1,0 +1,48 @@
+==================
+Basic EVA file
+==================
+
+' Project metadata
+@project
+name: "EVA"
+version: 1.0
+enabled: true
+author: {
+  name: "Lucas"
+}
+messages: [
+  format("Hello, I am {}!", ref(name)),
+  "Hello, world"
+]
+
+---
+
+(source_file
+  (comment)
+  (section
+    name: (identifier))
+  (pair
+    key: (identifier)
+    value: (string))
+  (pair
+    key: (identifier)
+    value: (number))
+  (pair
+    key: (identifier)
+    value: (boolean))
+  (pair
+    key: (identifier)
+    value: (map
+      (pair
+        key: (identifier)
+        value: (string))))
+  (pair
+    key: (identifier)
+    value: (list
+      (function_call
+        name: (identifier)
+        (string)
+        (function_call
+          name: (identifier)
+          (identifier)))
+      (string))))

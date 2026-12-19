@@ -1,0 +1,38 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "eva",
+      "camelcase": "Eva",
+      "title": "Eva",
+      "scope": "source.eva",
+      "file-types": [
+        "eva"
+      ],
+      "injection-regex": "^eva$",
+      "class-name": "TreeSitterEva"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for EVA declarative configuration files (.eva)",
+    "authors": [
+      {
+        "name": "Carla Contributors"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/justonedev42/carla-syntax"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "node": true,
+    "python": false,
+    "rust": true,
+    "swift": false,
+    "zig": false
+  }
+}
