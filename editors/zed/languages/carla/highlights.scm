@@ -6,11 +6,15 @@
 [
   "as"
   "break"
+  "case"
+  "concept"
   "const"
   "constexpr"
   "continue"
+  "default"
   "defer"
   "else"
+  "export"
   "extend"
   "extern"
   "fn"
@@ -18,16 +22,24 @@
   "if"
   "let"
   "mut"
+  "namespace"
+  "ns_using"
+  "reg"
+  "reg_ok"
+  "repeat"
   "return"
+  "switch"
   "unfold"
   "using"
   "var"
+  "where"
   "while"
 ] @keyword
 
 ; Special keywords & operators
 [
   "syscall!"
+  "set_symbol!"
   "sizeof"
   "runa"
 ] @keyword.special
@@ -38,6 +50,10 @@
   "else"
   "while"
   "for"
+  "repeat"
+  "switch"
+  "case"
+  "default"
   "return"
   "break"
   "continue"
@@ -56,6 +72,12 @@
   type: (type) @type)
 
 (using_declaration
+  name: (identifier) @type.definition)
+
+(namespace_block
+  name: (identifier) @namespace)
+
+(concept_declaration
   name: (identifier) @type.definition)
 
 ; Annotations / Decorators
@@ -111,6 +133,7 @@
 (float_literal) @number.float
 (hex_literal) @number
 (octal_literal) @number
+(binary_literal) @number
 (boolean_literal) @boolean
 
 [
@@ -155,6 +178,10 @@
   "/="
   "%="
   "&="
+  "|="
+  "^="
+  "<<="
+  ">>="
   "++"
   "--"
   "->"

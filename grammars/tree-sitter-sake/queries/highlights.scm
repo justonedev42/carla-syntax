@@ -5,7 +5,11 @@
   "dependencies"
   "runner"
   "when"
+  "amends"
+  "override"
 ] @keyword
+
+(break_statement) @keyword
 
 ; Funções built-in (die, log)
 (command_call
@@ -82,6 +86,8 @@
 [
   "{"
   "}"
+  "("
+  ")"
 ] @punctuation.bracket
 
 (comment) @comment

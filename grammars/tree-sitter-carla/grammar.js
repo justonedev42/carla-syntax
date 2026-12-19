@@ -52,6 +52,10 @@ module.exports = grammar({
         $.extern_declaration,
         $.unfold_declaration,
         $.constexpr_block,
+        $.namespace_block,
+        $.export_statement,
+        $.concept_declaration,
+        $.set_symbol_statement,
       ),
 
     // -- Comments --
@@ -73,10 +77,59 @@ module.exports = grammar({
     // -- Using (type alias / enum) --
     using_declaration: ($) =>
       seq(
-        "using",
+        choice("using", "ns_using"),
         field("name", $.identifier),
         "=",
         field("value", choice($.enum_definition, $.type)),
+        ";",
+      ),
+
+    // -- Namespace --
+    namespace_block: ($) =>
+      seq(
+        "namespace",
+        field("name", $.identifier),
+        field("body", $.block),
+      ),
+
+    // -- Export --
+    export_statement: ($) =>
+      seq(
+        "export",
+        choice($.block, $._top_level_item),
+      ),
+
+    // -- Concept --
+    concept_declaration: ($) =>
+      seq(
+        "concept",
+        field("name", $.identifier),
+        field("body", $.block),
+      ),
+
+    // -- Set Symbol --
+    set_symbol_statement: ($) =>
+      seq(
+        "set_symbol!",
+        field("name", $.identifier),
+        "=",
+        field("value", $.expression),
+        ";",
+      ),
+
+    // -- Repeat --
+    repeat_statement: ($) =>
+      seq(
+        "repeat",
+        optional(field("count", $.expression)),
+        field("body", $.block),
+      ),
+
+    // -- Reg --
+    reg_statement: ($) =>
+      seq(
+        choice("reg", "reg_ok"),
+        optional($.expression),
         ";",
       ),
 
@@ -198,6 +251,10 @@ module.exports = grammar({
         $.extend_block,
         $.extern_declaration,
         $.constexpr_block,
+        $.namespace_block,
+        $.set_symbol_statement,
+        $.repeat_statement,
+        $.reg_statement,
         $.if_statement,
         $.while_statement,
         $.for_statement,
@@ -314,7 +371,7 @@ module.exports = grammar({
     assignment_statement: ($) =>
       seq(
         field("left", $.expression),
-        field("operator", choice("=", "+=", "-=", "*=", "/=", "%=", "&=")),
+        field("operator", choice("=", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>=")),
         field("right", $.expression),
         ";",
       ),
@@ -394,6 +451,7 @@ module.exports = grammar({
         $.float_literal,
         $.hex_literal,
         $.octal_literal,
+        $.binary_literal,
         $.string_literal,
         $.boolean_literal,
         "self",
@@ -576,6 +634,7 @@ module.exports = grammar({
     float_literal: (_) => /\d+\.\d+|\.\d+/,
     hex_literal: (_) => /0x[0-9a-fA-F]+/,
     octal_literal: (_) => /0o[0-7]+/,
+    binary_literal: (_) => /0[bB][01_]+/,
     string_literal: (_) => /"([^"\\]|\\.)*"/,
     boolean_literal: (_) => choice("true", "false"),
 

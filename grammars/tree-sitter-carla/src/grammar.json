@@ -44,6 +44,22 @@
         {
           "type": "SYMBOL",
           "name": "constexpr_block"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "namespace_block"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "export_statement"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "concept_declaration"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "set_symbol_statement"
         }
       ]
     },
@@ -172,8 +188,17 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "using"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "using"
+            },
+            {
+              "type": "STRING",
+              "value": "ns_using"
+            }
+          ]
         },
         {
           "type": "FIELD",
@@ -203,6 +228,178 @@
               }
             ]
           }
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
+    },
+    "namespace_block": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "namespace"
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "block"
+          }
+        }
+      ]
+    },
+    "export_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "export"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "block"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_top_level_item"
+            }
+          ]
+        }
+      ]
+    },
+    "concept_declaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "concept"
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "block"
+          }
+        }
+      ]
+    },
+    "set_symbol_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "set_symbol!"
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "="
+        },
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "expression"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
+    },
+    "repeat_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "repeat"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "count",
+              "content": {
+                "type": "SYMBOL",
+                "name": "expression"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "block"
+          }
+        }
+      ]
+    },
+    "reg_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "reg"
+            },
+            {
+              "type": "STRING",
+              "value": "reg_ok"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "expression"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
           "type": "STRING",
@@ -882,6 +1079,22 @@
         {
           "type": "SYMBOL",
           "name": "constexpr_block"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "namespace_block"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "set_symbol_statement"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "repeat_statement"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "reg_statement"
         },
         {
           "type": "SYMBOL",
@@ -1567,6 +1780,22 @@
               {
                 "type": "STRING",
                 "value": "&="
+              },
+              {
+                "type": "STRING",
+                "value": "|="
+              },
+              {
+                "type": "STRING",
+                "value": "^="
+              },
+              {
+                "type": "STRING",
+                "value": "<<="
+              },
+              {
+                "type": "STRING",
+                "value": ">>="
               }
             ]
           }
@@ -1927,6 +2156,10 @@
         {
           "type": "SYMBOL",
           "name": "octal_literal"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "binary_literal"
         },
         {
           "type": "SYMBOL",
@@ -3352,6 +3585,10 @@
     "octal_literal": {
       "type": "PATTERN",
       "value": "0o[0-7]+"
+    },
+    "binary_literal": {
+      "type": "PATTERN",
+      "value": "0[bB][01_]+"
     },
     "string_literal": {
       "type": "PATTERN",

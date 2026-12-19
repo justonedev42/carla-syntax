@@ -13,7 +13,20 @@ module.exports = grammar({
       $.architecture_decl,
       $.rule_decl,
       $.target_block,
+      $.amends_decl,
+      $.when_statement,
+      $.command_call,
+      $.break_statement,
     ),
+
+    // amends "path/to/Sake"
+    amends_decl: $ => seq(
+      'amends',
+      field('path', $.string)
+    ),
+
+    // break
+    break_statement: _ => 'break',
 
     // architecture x86_64
     architecture_decl: $ => seq(
@@ -28,8 +41,9 @@ module.exports = grammar({
       $.block
     ),
 
-    // x86_64::linux { ... }
+    // [override] x86_64::linux { ... }
     target_block: $ => seq(
+      optional('override'),
       field('target', $.target_path),
       $.block
     ),
@@ -49,6 +63,9 @@ module.exports = grammar({
       $.shell_command,
       $.when_statement,
       $.dependency_entry,
+      $.amends_decl,
+      $.target_block,
+      $.break_statement,
     ),
 
     // dependencies { as => package }
@@ -92,7 +109,10 @@ module.exports = grammar({
       $.variable,
       $.string,
       $.identifier,
+      $.parenthesized_expression,
     ),
+
+    parenthesized_expression: $ => seq('(', $._expression, ')'),
 
     unary_expression: $ => prec(3, seq(
       field('operator', choice('!', 'not')),
