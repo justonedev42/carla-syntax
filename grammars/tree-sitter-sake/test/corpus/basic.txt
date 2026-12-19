@@ -1,0 +1,71 @@
+==================
+Basic Sake file
+==================
+
+rule package {
+    when $os -eq "x86_64-linux" {
+        die "{@} is not installed.\n"
+            "Try installing it."
+    }
+}
+
+architecture x86_64
+
+x86_64::linux {
+    dependencies {
+        when $os -eq "x86_64-linux" {
+            as => package
+            "avr-gcc" => package
+        }
+    }
+
+    runner native_bin {
+        `as {asm} -o {obj}`
+    }
+}
+
+---
+
+(source_file
+  (rule_decl
+    name: (identifier)
+    (block
+      (when_statement
+        condition: (binary_expression
+          left: (variable
+            (identifier))
+          right: (string))
+        body: (block
+          (command_call
+            (string
+              (interpolation)
+              (escape_sequence))
+            (string))))))
+  (architecture_decl
+    arch: (identifier))
+  (target_block
+    target: (target_path
+      (identifier)
+      (identifier))
+    (block
+      (dependencies_block
+        (when_statement
+          condition: (binary_expression
+            left: (variable
+              (identifier))
+            right: (string))
+          body: (block
+            (dependency_entry
+              tool: (identifier)
+              kind: (identifier))
+            (dependency_entry
+              tool: (string)
+              kind: (identifier)))))
+      (runner_decl
+        type: (identifier)
+        (block
+          (shell_command
+            (interpolation
+              (identifier))
+            (interpolation
+              (identifier))))))))

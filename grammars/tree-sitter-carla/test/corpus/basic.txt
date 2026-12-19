@@ -1,0 +1,56 @@
+==================
+Import and main
+==================
+
+..@import("basic");
+const io := @import("stdio");
+
+@_start
+int main = fn() {
+    let language := "Carla";
+    io.printf("Hello %!\n", language);
+    0
+}
+
+---
+
+(source_file
+  (import_statement
+    (string_literal))
+  (variable_declaration
+    name: (identifier)
+    value: (expression
+      (import_expression
+        (string_literal))))
+  (function_declaration
+    (annotation
+      (annotation_name))
+    return_type: (type
+      (primitive_type))
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        name: (identifier)
+        value: (expression
+          (primary_expression
+            (string_literal))))
+      (expression_statement
+        (expression
+          (call_expression
+            function: (expression
+              (member_expression
+                object: (expression
+                  (primary_expression
+                    (identifier)))
+                member: (identifier)))
+            arguments: (argument_list
+              (expression
+                (primary_expression
+                  (string_literal)))
+              (expression
+                (primary_expression
+                  (identifier)))))))
+      (expression
+        (primary_expression
+          (integer_literal))))))

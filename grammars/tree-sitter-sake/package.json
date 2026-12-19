@@ -1,0 +1,14 @@
+{
+  "name": "tree-sitter-sake",
+  "version": "0.1.0",
+  "description": "Sake build system grammar for tree-sitter",
+  "main": "bindings/node",
+  "keywords": ["incremental", "parsing", "tree-sitter", "sake"],
+  "license": "MIT",
+  "tree-sitter": [
+    {
+      "scope": "source.sake",
+      "file-types": ["Sake"]
+    }
+  ]
+}

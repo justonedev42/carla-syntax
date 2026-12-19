@@ -1,0 +1,27 @@
+{
+  "name": "tree-sitter-carla",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for the Carla programming language",
+  "main": "bindings/node",
+  "keywords": [
+    "parser",
+    "tree-sitter",
+    "carla"
+  ],
+  "author": "Carla Contributors",
+  "license": "MIT",
+  "dependencies": {
+    "nan": "^2.18.0"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.24.0"
+  },
+  "scripts": {
+    "build": "tree-sitter generate && tree-sitter build --wasm",
+    "test": "tree-sitter test",
+    "generate": "tree-sitter generate"
+  },
+  "allowScripts": {
+    "tree-sitter-cli@0.24.7": true
+  }
+}
