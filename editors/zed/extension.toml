@@ -3,7 +3,7 @@ name = "Carla"
 version = "0.1.0"
 schema_version = 1
 authors = ["Carla Contributors"]
-description = "Syntax highlighting, code folding, outlines, and auto-indentation for the Carla programming language (.crl) and Sake build files (Samar) in Zed."
+description = "Syntax highlighting, code folding, outlines, and auto-indentation for the Carla programming language (.crl), Sake build files (Samar), and EVA config files (.eva) in Zed."
 repository = "https://github.com/Carla-Corp/carla-syntax"
 
 [grammars.carla]
@@ -15,3 +15,8 @@ path = "grammars/tree-sitter-carla"
 repository = "file:///home/justonedev/sandbox/lsfdev/carla-syntax"
 rev = "b93a63e0baf4ca35d89c82fa6456c079c452404f"
 path = "grammars/tree-sitter-sake"
+
+[grammars.eva]
+repository = "file:///home/justonedev/sandbox/lsfdev/carla-syntax"
+rev = "7b7040cacafc834d714fef73aad33e124831adaa"
+path = "grammars/tree-sitter-eva"
