@@ -1,0 +1,121 @@
+==================
+Tuple types with notes
+==================
+
+using Person = |
+    int `id:"id" json:"user_id"`,
+    byte `id:"age" json:"idade"`
+|;
+
+---
+
+(source_file
+  (using_declaration
+    name: (identifier)
+    value: (type
+      (tuple_type
+        (tuple_member
+          type: (type
+            (primitive_type))
+          note: (note_literal))
+        (tuple_member
+          type: (type
+            (primitive_type))
+          note: (note_literal))))))
+
+==================
+Type reflection builtins
+==================
+
+int main = fn() {
+    let info := @typeinfo(p);
+    @destruct(info);
+    let n := @note(Person, 1, "json");
+    let s := @sizeof(int);
+    let f := @field(self, "id", "age");
+    let j := @json(self);
+    @typeof(p) x;
+    @typeof(p)* y;
+}
+
+---
+
+(source_file
+  (function_declaration
+    return_type: (type
+      (primitive_type))
+    name: (identifier)
+    parameters: (parameter_list)
+    body: (block
+      (variable_declaration
+        name: (identifier)
+        value: (expression
+          (builtin_expression
+            name: (builtin_name)
+            (expression
+              (primary_expression
+                (identifier))))))
+      (expression_statement
+        (expression
+          (builtin_expression
+            name: (builtin_name)
+            (expression
+              (primary_expression
+                (identifier))))))
+      (variable_declaration
+        name: (identifier)
+        value: (expression
+          (builtin_expression
+            name: (builtin_name)
+            (expression
+              (primary_expression
+                (identifier)))
+            (expression
+              (primary_expression
+                (integer_literal)))
+            (expression
+              (primary_expression
+                (string_literal))))))
+      (variable_declaration
+        name: (identifier)
+        value: (expression
+          (builtin_expression
+            name: (builtin_name)
+            (type
+              (primitive_type)))))
+      (variable_declaration
+        name: (identifier)
+        value: (expression
+          (builtin_expression
+            name: (builtin_name)
+            (expression
+              (primary_expression))
+            (expression
+              (primary_expression
+                (string_literal)))
+            (expression
+              (primary_expression
+                (string_literal))))))
+      (variable_declaration
+        name: (identifier)
+        value: (expression
+          (builtin_expression
+            name: (builtin_name)
+            (expression
+              (primary_expression)))))
+      (variable_declaration
+        type: (type
+          (builtin_type
+            (expression
+              (primary_expression
+                (identifier)))))
+        name: (identifier))
+      (variable_declaration
+        type: (type
+          (pointer_type
+            (type
+              (builtin_type
+                (expression
+                  (primary_expression
+                    (identifier)))))))
+        name: (identifier)))))

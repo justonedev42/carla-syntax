@@ -358,6 +358,71 @@
     "fields": {}
   },
   {
+    "type": "builtin_expression",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "builtin_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "builtin_name",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "builtin_type",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "@typeof",
+            "named": false
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "call_expression",
     "named": true,
     "fields": {
@@ -626,6 +691,10 @@
       "types": [
         {
           "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "builtin_expression",
           "named": true
         },
         {
@@ -1725,6 +1794,32 @@
     }
   },
   {
+    "type": "tuple_member",
+    "named": true,
+    "fields": {
+      "note": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "note_literal",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "tuple_type",
     "named": true,
     "fields": {},
@@ -1733,7 +1828,7 @@
       "required": false,
       "types": [
         {
-          "type": "type",
+          "type": "tuple_member",
           "named": true
         }
       ]
@@ -1749,6 +1844,10 @@
       "types": [
         {
           "type": "array_type",
+          "named": true
+        },
+        {
+          "type": "builtin_type",
           "named": true
         },
         {
@@ -2220,7 +2319,59 @@
     "named": false
   },
   {
+    "type": "@alignof",
+    "named": false
+  },
+  {
+    "type": "@destruct",
+    "named": false
+  },
+  {
+    "type": "@field",
+    "named": false
+  },
+  {
+    "type": "@fieldindex",
+    "named": false
+  },
+  {
+    "type": "@fieldinfo",
+    "named": false
+  },
+  {
+    "type": "@hasnote",
+    "named": false
+  },
+  {
     "type": "@import",
+    "named": false
+  },
+  {
+    "type": "@json",
+    "named": false
+  },
+  {
+    "type": "@note",
+    "named": false
+  },
+  {
+    "type": "@offsetof",
+    "named": false
+  },
+  {
+    "type": "@sizeof",
+    "named": false
+  },
+  {
+    "type": "@typeinfo",
+    "named": false
+  },
+  {
+    "type": "@typename",
+    "named": false
+  },
+  {
+    "type": "@typeof",
     "named": false
   },
   {
@@ -2407,6 +2558,10 @@
   {
     "type": "nil",
     "named": false
+  },
+  {
+    "type": "note_literal",
+    "named": true
   },
   {
     "type": "ns_using",

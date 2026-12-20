@@ -395,6 +395,7 @@ module.exports = grammar({
         $.lambda_expression,
         $.runa_block,
         $.import_expression,
+        $.builtin_expression,
         $.typed_block_expression,
         $.switch_expression,
         $.parenthesized_expression,
@@ -402,6 +403,30 @@ module.exports = grammar({
 
     import_expression: ($) =>
       seq("@import", "(", $.string_literal, ")"),
+
+    builtin_expression: ($) =>
+      seq(
+        field("name", $.builtin_name),
+        "(",
+        commaSep(choice($.expression, $.type)),
+        ")",
+      ),
+
+    builtin_name: (_) =>
+      choice(
+        "@typename",
+        "@sizeof",
+        "@alignof",
+        "@offsetof",
+        "@typeinfo",
+        "@fieldinfo",
+        "@note",
+        "@hasnote",
+        "@fieldindex",
+        "@field",
+        "@json",
+        "@destruct",
+      ),
 
     typed_block_expression: ($) =>
       seq(
@@ -589,11 +614,20 @@ module.exports = grammar({
     type: ($) =>
       choice(
         $.primitive_type,
+        $.builtin_type,
         $.identifier,
         $.pointer_type,
         $.array_type,
         $.tuple_type,
         $.qualified_type,
+      ),
+
+    builtin_type: ($) =>
+      seq(
+        field("name", "@typeof"),
+        "(",
+        commaSep(choice($.expression, $.type)),
+        ")",
       ),
 
     primitive_type: (_) =>
@@ -623,8 +657,14 @@ module.exports = grammar({
 
     array_type: ($) => prec(10, seq($.type, "[", $.integer_literal, "]")),
 
+    tuple_member: ($) =>
+      seq(
+        field("type", $.type),
+        optional(field("note", $.note_literal)),
+      ),
+
     tuple_type: ($) =>
-      seq("|", choice("_", commaSep1($.type)), "|"),
+      seq("|", choice("_", commaSep1($.tuple_member)), "|"),
 
     qualified_type: ($) =>
       prec.left("qualified_type", seq($.type, ".", field("member", $.identifier))),
@@ -636,6 +676,7 @@ module.exports = grammar({
     octal_literal: (_) => /0o[0-7]+/,
     binary_literal: (_) => /0[bB][01_]+/,
     string_literal: (_) => /"([^"\\]|\\.)*"/,
+    note_literal: (_) => /`[^\n`]*`/,
     boolean_literal: (_) => choice("true", "false"),
 
     // -- Identifiers --

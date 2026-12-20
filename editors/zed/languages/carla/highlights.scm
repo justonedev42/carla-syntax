@@ -85,6 +85,14 @@
 
 ; Import
 "..@import" @keyword.import
+"@import" @keyword.import
+
+; Builtins (type reflection)
+(builtin_expression
+  name: (_) @function.builtin)
+
+(builtin_type
+  "@typeof" @function.builtin)
 
 ; Functions
 (function_declaration
@@ -129,6 +137,7 @@
 
 ; Literals
 (string_literal) @string
+(note_literal) @string.special
 (integer_literal) @number
 (float_literal) @number.float
 (hex_literal) @number
